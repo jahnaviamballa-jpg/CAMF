@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'signup_screen.dart';
+import '../../widgets/custom_button.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -14,7 +16,7 @@ class LoginScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-
+                  // Logo
                   const Icon(
                     Icons.psychology_alt,
                     size: 90,
@@ -23,6 +25,7 @@ class LoginScreen extends StatelessWidget {
 
                   const SizedBox(height: 20),
 
+                  // Title
                   const Text(
                     "Welcome Back",
                     textAlign: TextAlign.center,
@@ -34,6 +37,7 @@ class LoginScreen extends StatelessWidget {
 
                   const SizedBox(height: 10),
 
+                  // Subtitle
                   const Text(
                     "Continue your memory journey",
                     textAlign: TextAlign.center,
@@ -45,6 +49,7 @@ class LoginScreen extends StatelessWidget {
 
                   const SizedBox(height: 40),
 
+                  // Email
                   TextField(
                     decoration: InputDecoration(
                       labelText: "Email",
@@ -56,6 +61,7 @@ class LoginScreen extends StatelessWidget {
 
                   const SizedBox(height: 20),
 
+                  // Password
                   TextField(
                     obscureText: true,
                     decoration: InputDecoration(
@@ -68,48 +74,42 @@ class LoginScreen extends StatelessWidget {
 
                   const SizedBox(height: 30),
 
-                  SizedBox(
-  height: 55,
-  child: ElevatedButton(
-    style: ElevatedButton.styleFrom(
-      backgroundColor: Colors.indigo,
-      foregroundColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-    ),
-    onPressed: () {},
-    child: const Text(
-      "Login",
-      style: TextStyle(
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
-      ),
-    ),
-  ),
-),
+                  // Login Button
+                  CustomButton(
+                    text: "Login",
+                    onPressed: () {
+                      // Login functionality will be added later
+                    },
+                  ),
 
                   const SizedBox(height: 20),
 
+                  // Forgot Password
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      // Forgot Password screen will be added later
+                    },
                     child: const Text("Forgot Password?"),
                   ),
 
+                  // Sign Up Navigation
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-
                       const Text("Don't have an account?"),
-
                       TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const SignUpScreen(),
+                            ),
+                          );
+                        },
                         child: const Text("Sign Up"),
-                      )
-
+                      ),
                     ],
-                  )
-
+                  ),
                 ],
               ),
             ),
